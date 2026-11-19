@@ -1,0 +1,7 @@
+count = 0
+with open('1.txt') as f:
+    for line in f.readlines():
+        line = list(map(int, line.split()))
+        if sum(line) == 180 and max(line) > 90:
+            count += 1
+print(count)
