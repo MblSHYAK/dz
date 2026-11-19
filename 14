@@ -1,0 +1,7 @@
+def conv(n):
+    s = ''
+    while n:
+        s+= str(n%4)
+        n//=4
+    return s[::-1]
+print(conv(16**820 - 2**761 + 14).count('0'))
