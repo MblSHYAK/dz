@@ -1,0 +1,9 @@
+import math
+count = 0
+with open('1.txt') as f:
+    for line in f.readlines():
+        line = list(map(int, line.split()))
+        if max(line) ** 2 > math.prod([i for i in line if i != max(line)]):
+            count += 1
+print(count)
+
