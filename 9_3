@@ -1,7 +1,0 @@
-k = 0
-with open('1.txt') as f:
-    sp = [[int(x) for x in line.split()] for line in f]
-for line in sp:
-    if (len([x for x in line if line.count(x) > 1]) == 2) and (sum(set([x for x in line if line.count(x) == 1])) / len(set([x for x in line if line.count(x) == 1])) <= sum([x for x in line if line.count(x) > 1])):
-        k += 1
-print(k)
