@@ -1,8 +1,0 @@
-count = 0
-with open('1.txt') as f:
-    for line in f.readlines():
-        line = line.split()
-        line = list(map(int, line))
-        if (len(set(line)) == len(line)) ^ (max(line) > sum(line) - max(line)):
-            count += 1
-print(count)
