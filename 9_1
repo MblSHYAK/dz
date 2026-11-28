@@ -1,0 +1,14 @@
+import itertools
+comb = list(itertools.permutations(range(0,6)))
+count = 0
+with open('1.txt') as f:
+    for line in f.readlines():
+        line = list(map(int, line.split()))
+        pov = [i for i in line if line.count(i) == 2]
+        npov = [i for i in line if line.count(i) != 2]
+        sums_f = sum([line[j] for i in comb for j in i[:3]])
+        sums_s = sum([line[j] for i in comb for j in i[3:]])
+        if sums_f == sums_s and len(pov) == 2 and len(set(npov)) == 4:
+            count += 1
+print(count)
+
