@@ -1,0 +1,14 @@
+def tr(n):
+    s = ''
+    while n:
+        s += str(n % 3)
+        n //= 3
+    return s[::-1]
+array = []
+for i in range(1, 1000000):
+    n = tr(i)
+    n += str(i%3)
+    n = int(n, 3)
+    if len(str(n)) == 3:
+        array.append(n)
+print(min(array))
