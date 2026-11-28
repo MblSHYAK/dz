@@ -1,0 +1,10 @@
+count = 0
+with open('1.txt') as f:
+    for line in f.readlines():
+        line = list(map(int, line.split()))
+        pov = [i for i in line if line.count(i) == 2]
+        npov = [i for i in line if line.count(i) == 1]
+        if len(pov) == 2 and len(npov) == 2 and max(line) < sum(line) - max(line):
+            count += 1
+print(count)
+
