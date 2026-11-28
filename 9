@@ -1,0 +1,9 @@
+number = 1
+sum_ = 0
+with open('1.txt') as f:
+    for line in f.readlines():
+        line = list(map(int, line.split()))
+        if sorted(line) == line or len(set(line)) != len(line):
+            sum_ += number
+        number += 1
+print(sum_)
