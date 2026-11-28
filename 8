@@ -1,0 +1,7 @@
+import itertools
+pr = list(itertools.permutations(sorted('ЛЕВИОСА')))
+count = 0
+for i in pr:
+    if i[0] not in 'ЕИОА' and i[3] not in 'ЛВС':
+        count += 1
+print(count)
