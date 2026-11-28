@@ -1,0 +1,7 @@
+def p(n):
+    s = ''
+    while n:
+        s += str(n % 5)
+        n //= 5
+    return s[::-1]
+print(sum([int(i) for i in p(5**20 + 5**10 - 5**13 - 5**3)]))
