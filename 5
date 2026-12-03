@@ -1,0 +1,10 @@
+for i in range(2, 100):
+    dv = bin(i)[2:]
+    for j in range(3):
+        if dv.count("1") == dv.count("0"):
+            dv += dv[-1]
+        else:
+            dv += {dv.count(i):i for i in dv}[min({dv.count(i):i for i in dv})]
+    dv = int(dv, 2)
+    if dv % 4 == 0 and dv % 8 != 0:
+        print(i)
