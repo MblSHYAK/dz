@@ -1,0 +1,14 @@
+ans = []
+with open('1.txt') as f:
+    lines = f.readlines()
+    lines = list(map(int, lines))
+    max_end_17 = []
+    for max_ in lines:
+        if str(max_)[-2:] == '17':
+            max_end_17.append(max_)
+    max_end_17 = max(max_end_17)
+    for i in range(0, len(lines) - 2):
+        i = [lines[i], lines[i + 1], lines[i + 2]]
+        if list(map(len, map(str, i))).count(4) == 2 and 0 in [j % 5 for j in i] and sum(i) > max_end_17:
+            ans.append(sum(i))
+print(len(ans), max(ans))
