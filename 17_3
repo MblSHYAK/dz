@@ -1,0 +1,18 @@
+krat_6 = []
+par = []
+sp = []
+with open('1.txt') as f:
+    lines = f.readlines()
+    for line in lines:
+        sp.append(int(line))
+for i in sp:
+    if i % 6 == 0:
+        krat_6.append(i)
+print(krat_6)
+krat_6 = min(krat_6)
+for i in range(0, len(sp) - 1):
+    if sp[i] % krat_6 == 0 and sp[i + 1] % krat_6 == 0:
+        par.append(sp[i] + sp[i + 1])
+print(par)
+print(len(par))
+print(max(par))
