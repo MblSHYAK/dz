@@ -1,0 +1,20 @@
+import math
+nums_4 = []
+par = []
+sp = []
+with open('1.txt') as f:
+    lines = f.readlines()
+    for line in lines:
+        sp.append(int(line))
+for i in sp:
+    if len(str(abs(i))) == 4:
+        nums_4.append(i)
+nums_4 = sum(nums_4)
+for i in range(0, len(sp) - 2):
+    i = [sp[i], sp[i+1], sp[i+2]]
+    lens  = list(map(len, map(str, i)))
+    if lens.count(3) == 2 and math.prod(i) > nums_4:
+        par.append(math.prod(i))
+print(par)
+print(len(par))
+print(abs(min(par)))
