@@ -1,0 +1,13 @@
+sp = []
+digits = []
+with open('1.txt') as f:
+    lines = f.readlines()
+    for line in lines:
+        sp.append(int(line))
+for i in sp:
+    print(i)
+    print(sum([int(j) for j in str(i)[-2:]]))
+    if sum([int(j) for j in str(i)[-2:]]) >= 15 and i % 3 != 0 and i % 4 != 0 and i % 7 != 0:
+        digits.append(i)
+print(min(digits))
+print(sum(digits))
