@@ -1,0 +1,7 @@
+import itertools
+
+words = [''.join(i) for i in list(itertools.product(sorted('АЛГОРИТМ'), repeat=4))]
+for i in words[::-1]:
+    if i[-2:] == 'ИМ':
+        print(words.index(i) + 1)
+        break
