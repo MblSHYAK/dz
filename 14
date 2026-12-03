@@ -1,8 +1,6 @@
 import string
 alf = string.digits + string.ascii_uppercase
 alf = alf[:17]
-def convert(n):
-    s = ''
 for i in alf:
     f = int(f'10{i}0', 17) + int(f'f0{i}ff', 17)
     if f % 13 == 0:
