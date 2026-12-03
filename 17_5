@@ -1,0 +1,15 @@
+import math
+nums_4 = []
+par = []
+sp = []
+with open('1.txt') as f:
+    lines = f.readlines()
+    for line in lines:
+        sp.append(int(line))
+for i in range(0, len(sp) - 2):
+    i = [sp[i], sp[i+1], sp[i+2]]
+    if math.prod(i) % 7 == 0 and sum(i)%10 == 5:
+        par.append(sum(i))
+print(par)
+print(len(par))
+print(max(par))
