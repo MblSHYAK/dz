@@ -1,0 +1,9 @@
+sp = []
+with open('1.txt') as f:
+    for i in f.readlines():
+        sp.append(int(i))
+ans = []
+for i in range(0,len(sp)-2):
+    if (sp[i] + sp[i+1]) % 2 != 0 and ((sp[i] + sp[i+1]) / 2) % 7 == 0:
+        ans.append(((sp[i] + sp[i+1]) / 2) % 7)
+print(len(ans),min(ans))
