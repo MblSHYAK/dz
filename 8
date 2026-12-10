@@ -1,0 +1,8 @@
+import itertools
+a = list(set(itertools.permutations(sorted('КИДАЛА'), r=5)))
+count = 0
+for i in a:
+    i = ''.join(i)
+    if 'КК' not in i and 'ИИ' not in i and 'ДД' not in i and 'AA' not in i and 'ЛЛ' not in i:
+        count += 1
+print(count)
