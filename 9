@@ -1,0 +1,11 @@
+count = 0
+with open('1.txt') as f:
+    for i in f.readlines():
+        i = list(map(str, i.split()))
+        pov_3 = [i for i in i if i.count(i) == 3]
+        pov_2 = [i for i in i if i.count(i) == 2]
+        pov_1 = [i for i in i if i.count(i) == 1]
+        i = list(map(int, i))
+        if len(pov_3) == 3 and len(pov_2) == 2 and len(pov_1) == 2 and sum(set(pov_3 + pov_2)) >= sum(pov_1):
+            count += 1
+print(count)
