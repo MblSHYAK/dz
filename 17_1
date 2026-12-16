@@ -1,0 +1,13 @@
+import math
+sp = []
+with open('1.txt') as f:
+    for i in f.readlines():
+        sp.append(int(i))
+min_dv = min([i for i in sp if len(str(abs(i))) == 2])
+max_4 = max([i for i in sp if len(str(abs(i))) == 4 and str(i)[-1] == '1'])
+ans = []
+for i in range(0,len(sp)-2):
+    tr = [sp[i],sp[i+1],sp[i+2]]
+    if sum([1 if j > min_dv**2 else 0 for j in tr]) == 2 and math.prod(list(map(abs, tr))) % max_4 == 0:
+        ans.append(sum(list(map(abs, tr))))
+print(len(ans),max(ans))
