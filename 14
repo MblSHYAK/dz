@@ -1,0 +1,8 @@
+import string
+alf =  string.digits + string.ascii_lowercase
+alf = alf[:42]
+for i in alf:
+    c = int(f'j569{i}', 36) + int(f'1{i}ia', 36)
+    if c % 155 == 0:
+        print(c/155)
+        break
