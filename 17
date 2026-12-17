@@ -1,0 +1,9 @@
+lines = list(map(int, open('1.txt').readlines()))
+max_3 = max([i for i in lines if abs(i) % 3 == 0])
+arr = []
+for line in range(len(lines)-1):
+    para = [lines[line] ,lines[line+1]]
+    a =[i for i in para if i % 3 == 0]
+    if  len(a) >= 1 and max(a) != max_3:
+        arr.append(sum(para))
+print(len(arr), max(arr))
